@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open EBDT - STG 4 Clinical Platform</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f5f7fa; color: #1f2937; }
+    .container { max-width: 900px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .controls { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+    select, button { padding: 10px 14px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 14px; }
+    button { background: #0f766e; color: #fff; border: none; cursor: pointer; }
+    .card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-top: 12px; }
+    h3 { margin-top: 0; color: #0f766e; }
+    ul { margin: 6px 0 14px 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Open EBDT — STG 4th Edition</h2>
+    <div class="controls">
+      <select id="pageMode">
+        <option value="2">2-Page User View</option>
+        <option value="4">4-Page User View</option>
+      </select>
+      <select id="conditionSelect"></select>
+    </div>
+    <div id="output" class="card"></div>
+  </div>
+
+  <script>
+    const stgData = [
+      {
+        section: "4.1. Arrhythmias (pp. 87-96)",
+        complaints: ["Palpitations", "Shortness of breath", "Dizziness/syncope", "Chest discomfort"],
+        investigations: ["12-lead ECG", "Echocardiography", "Chest X-ray", "CBC", "Electrolytes"],
+        firstLine: ["PSVT: Adenosine IV rapidly (6 mg, then 12 mg)", "AF/Flutter rate: Metoprolol IV (2.5-5 mg) or Digoxin IV", "VT: Amiodarone IV (150 mg over 10 min)"],
+        alternatives: ["Verapamil IV", "Lidocaine IV", "Warfarin PO (target INR 2.0-3.0)"],
+        nonPharm: ["Vagal maneuvers", "Cardioversion/defibrillation as indicated", "Avoid stimulants & alcohol"]
+      },
+      {
+        section: "4.2. Heart Failure (pp. 96-107)",
+        complaints: ["Dyspnea", "Orthopnea", "PND", "Peripheral edema", "Fatigue"],
+        investigations: ["Echocardiography", "ECG", "CXR", "BUN/Creatinine", "Electrolytes", "LFTs"],
+        firstLine: ["Acute/Pulmonary edema: Furosemide IV (40 mg initial)", "Chronic HFrEF: ACEI (Enalapril/Lisinopril) + Beta-blocker (Metoprolol/Carvedilol/Bisoprolol) + Spironolactone 25 mg/day"],
+        alternatives: ["ARB (Candesartan/Valsartan)", "Digoxin", "Norepinephrine/Dopamine in cardiogenic shock"],
+        nonPharm: ["Salt restriction (<2 g/added salt)", "O2 if SO2 < 90%", "Daily weight & fluid balance"]
+      },
+      {
+        section: "4.3. Hypertension (pp. 107-118)",
+        complaints: ["Often asymptomatic", "Severe headache", "Visual blurring", "Chest pain", "Dyspnea"],
+        investigations: ["Repeated BP (>=140/90 mmHg)", "Urine dipstick", "Serum creatinine", "ECG", "FBS & Lipid profile"],
+        firstLine: ["Uncomplicated HTN: Amlodipine 5 mg PO daily (up to 10 mg)", "Emergency: Labetalol IV or Hydralazine IV"],
+        alternatives: ["Hydrochlorothiazide 25 mg PO daily", "Lisinopril / Enalapril (avoid in pregnancy)", "Nitroglycerine IV"],
+        nonPharm: ["Low-salt diet", "Regular physical activity", "Weight & smoking/alcohol control"]
+      }
+    ];
+
+    const selectEl = document.getElementById("conditionSelect");
+    const modeEl = document.getElementById("pageMode");
+    const outputEl = document.getElementById("output");
+
+    stgData.forEach((item, idx) => {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = item.section;
+      selectEl.appendChild(opt);
+    });
+
+    function render() {
+      const item = stgData[selectEl.value];
+      const mode = modeEl.value;
+      outputEl.innerHTML = `
+        <h3>${item.section} — (${mode}-Page Mode)</h3>
+        <strong>Chief Complaints:</strong><ul>${item.complaints.map(x => `<li>${x}</li>`).join("")}</ul>
+        <strong>Investigations:</strong><ul>${item.investigations.map(x => `<li>${x}</li>`).join("")}</ul>
+        <strong>1st-Line Pharmacologic:</strong><ul>${item.firstLine.map(x => `<li>${x}</li>`).join("")}</ul>
+        <strong>2nd-Line / Alternatives:</strong><ul>${item.alternatives.map(x => `<li>${x}</li>`).join("")}</ul>
+        <strong>Non-Pharmacologic:</strong><ul>${item.nonPharm.map(x => `<li>${x}</li>`).join("")}</ul>
+      `;
+    }
+
+    selectEl.addEventListener("change", render);
+    modeEl.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>
